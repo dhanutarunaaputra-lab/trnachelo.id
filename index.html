@@ -1,0 +1,2055 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>trnachelo.id — Jasa Pengerjaan Tugas Profesional</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --egg-blue: #a8d8e8;
+    --egg-blue-light: #d4eef7;
+    --egg-blue-dark: #5ba3c2;
+    --mint: #b8e8d0;
+    --mint-light: #ddf4eb;
+    --mint-dark: #5bbf96;
+    --peach: #f7d4c8;
+    --peach-dark: #e8907a;
+    --lavender: #d4c8f0;
+    --lavender-dark: #8a72cc;
+    --cream: #fdfaf5;
+    --warm-white: #fefcf9;
+    --text-dark: #2d3a4a;
+    --text-mid: #5a6a7a;
+    --text-light: #8fa0b0;
+    --shadow-soft: 0 4px 24px rgba(90,140,180,0.10);
+    --shadow-card: 0 8px 32px rgba(90,140,180,0.13);
+    --radius: 18px;
+    --radius-sm: 10px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    min-height: 100vh;
+  }
+
+  /* ===== SCROLLBAR ===== */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--egg-blue-light); }
+  ::-webkit-scrollbar-thumb { background: var(--egg-blue-dark); border-radius: 99px; }
+
+  /* ===== PAGES ===== */
+  .page { display: none; min-height: 100vh; }
+  .page.active { display: block; }
+
+  /* ===== NAVBAR ===== */
+  nav {
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1.5px solid var(--egg-blue-light);
+    padding: 0 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--egg-blue-dark);
+    letter-spacing: -0.5px;
+  }
+  .nav-logo span { color: var(--mint-dark); }
+  .nav-links { display: flex; gap: 0.5rem; align-items: center; }
+  .nav-btn {
+    background: none;
+    border: none;
+    padding: 0.45rem 1.1rem;
+    border-radius: 99px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: var(--text-mid);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 500;
+  }
+  .nav-btn:hover { background: var(--egg-blue-light); color: var(--egg-blue-dark); }
+  .nav-btn.active { background: var(--egg-blue-dark); color: white; }
+  .nav-cta {
+    background: linear-gradient(135deg, var(--egg-blue-dark), var(--mint-dark));
+    color: white !important;
+    padding: 0.5rem 1.4rem;
+    border-radius: 99px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    transition: opacity 0.2s, transform 0.15s;
+  }
+  .nav-cta:hover { opacity: 0.9; transform: translateY(-1px); }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: calc(100vh - 68px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 2rem;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--egg-blue-light) 0%, var(--warm-white) 40%, var(--mint-light) 100%);
+  }
+  .hero-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.35;
+    pointer-events: none;
+  }
+  .blob1 { width: 400px; height: 400px; background: var(--egg-blue); top: -100px; left: -100px; }
+  .blob2 { width: 350px; height: 350px; background: var(--mint); bottom: -80px; right: -80px; }
+  .blob3 { width: 250px; height: 250px; background: var(--peach); top: 30%; right: 15%; }
+
+  .hero-content { position: relative; text-align: center; max-width: 720px; }
+  .hero-badge {
+    display: inline-block;
+    background: var(--egg-blue-light);
+    color: var(--egg-blue-dark);
+    border: 1.5px solid var(--egg-blue);
+    border-radius: 99px;
+    padding: 0.35rem 1.2rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 6vw, 4.2rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--text-dark);
+    margin-bottom: 1.4rem;
+  }
+  .hero h1 em { color: var(--egg-blue-dark); font-style: normal; }
+  .hero p {
+    font-size: 1.15rem;
+    color: var(--text-mid);
+    line-height: 1.75;
+    max-width: 540px;
+    margin: 0 auto 2.5rem;
+  }
+  .hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--egg-blue-dark), var(--mint-dark));
+    color: white;
+    border: none;
+    padding: 0.85rem 2.2rem;
+    border-radius: 99px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 18px rgba(91,163,194,0.3);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(91,163,194,0.4); }
+  .btn-outline {
+    background: white;
+    color: var(--egg-blue-dark);
+    border: 2px solid var(--egg-blue);
+    padding: 0.85rem 2.2rem;
+    border-radius: 99px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-outline:hover { background: var(--egg-blue-light); transform: translateY(-2px); }
+
+  /* ===== STATS STRIP ===== */
+  .stats-strip {
+    background: white;
+    border-top: 1.5px solid var(--egg-blue-light);
+    border-bottom: 1.5px solid var(--egg-blue-light);
+    padding: 2rem;
+    display: flex;
+    justify-content: center;
+    gap: 4rem;
+    flex-wrap: wrap;
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--egg-blue-dark);
+  }
+  .stat-label { font-size: 0.85rem; color: var(--text-light); margin-top: 0.2rem; font-weight: 500; }
+
+  /* ===== SECTION ===== */
+  .section { padding: 5rem 2rem; max-width: 1100px; margin: 0 auto; }
+  .section-header { text-align: center; margin-bottom: 3rem; }
+  .section-tag {
+    display: inline-block;
+    background: var(--mint-light);
+    color: var(--mint-dark);
+    border-radius: 99px;
+    padding: 0.3rem 1rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 0.8rem;
+  }
+  .section p.lead { font-size: 1.05rem; color: var(--text-mid); max-width: 560px; margin: 0 auto; line-height: 1.7; }
+
+  /* ===== TUGAS CARDS ===== */
+  .tugas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1.2rem;
+  }
+  .tugas-card {
+    background: white;
+    border: 1.5px solid var(--egg-blue-light);
+    border-radius: var(--radius);
+    padding: 1.8rem 1.4rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .tugas-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--egg-blue-dark), var(--mint-dark));
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .tugas-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-card); border-color: var(--egg-blue); }
+  .tugas-card:hover::before { opacity: 1; }
+  .tugas-icon { font-size: 2.5rem; margin-bottom: 0.8rem; }
+  .tugas-name { font-weight: 600; font-size: 1rem; color: var(--text-dark); margin-bottom: 0.3rem; }
+  .tugas-desc { font-size: 0.82rem; color: var(--text-light); }
+  .tugas-card .badge-price {
+    display: inline-block;
+    background: var(--egg-blue-light);
+    color: var(--egg-blue-dark);
+    border-radius: 99px;
+    padding: 0.2rem 0.7rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-top: 0.7rem;
+  }
+
+  /* ===== ORDER FORM ===== */
+  .order-section {
+    background: linear-gradient(135deg, var(--egg-blue-light), var(--mint-light));
+    border-radius: 32px;
+    padding: 3.5rem;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+  .form-group { margin-bottom: 1.4rem; }
+  .form-group label {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-mid);
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.2px;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    background: white;
+    border: 1.5px solid var(--egg-blue-light);
+    border-radius: var(--radius-sm);
+    padding: 0.8rem 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    color: var(--text-dark);
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--egg-blue-dark);
+    box-shadow: 0 0 0 3px rgba(91,163,194,0.15);
+  }
+  .form-group textarea { resize: vertical; min-height: 90px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-submit {
+    width: 100%;
+    background: linear-gradient(135deg, var(--egg-blue-dark), var(--mint-dark));
+    color: white;
+    border: none;
+    padding: 1rem;
+    border-radius: 99px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 0.5rem;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+  }
+  .form-submit:hover { opacity: 0.92; transform: translateY(-2px); box-shadow: 0 8px 28px rgba(91,163,194,0.35); }
+
+  /* ===== TESTIMONI ===== */
+  .testi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.4rem; }
+  .testi-card {
+    background: white;
+    border: 1.5px solid var(--egg-blue-light);
+    border-radius: var(--radius);
+    padding: 1.8rem;
+    transition: all 0.2s;
+  }
+  .testi-card:hover { box-shadow: var(--shadow-card); transform: translateY(-3px); }
+  .testi-stars { color: #f5a623; font-size: 1rem; margin-bottom: 0.8rem; letter-spacing: 2px; }
+  .testi-text { font-size: 0.95rem; color: var(--text-mid); line-height: 1.7; margin-bottom: 1.2rem; font-style: italic; }
+  .testi-author { display: flex; align-items: center; gap: 0.7rem; }
+  .testi-avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--egg-blue), var(--mint));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--egg-blue-dark);
+  }
+  .testi-name { font-weight: 600; font-size: 0.9rem; }
+  .testi-type { font-size: 0.78rem; color: var(--text-light); }
+
+  /* ===== TEAM SECTION ===== */
+  .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2rem; max-width: 640px; margin: 0 auto; }
+  .team-card {
+    background: white;
+    border: 1.5px solid var(--egg-blue-light);
+    border-radius: var(--radius);
+    padding: 2.5rem 2rem;
+    text-align: center;
+    transition: all 0.2s;
+  }
+  .team-card:hover { box-shadow: var(--shadow-card); transform: translateY(-4px); }
+  .team-avatar {
+    width: 90px; height: 90px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--egg-blue), var(--mint));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: white;
+    margin: 0 auto 1.2rem;
+    border: 4px solid var(--egg-blue-light);
+    overflow: hidden;
+  }
+  .team-avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .team-name { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 700; color: var(--text-dark); margin-bottom: 0.3rem; }
+  .team-role { font-size: 0.85rem; color: var(--egg-blue-dark); font-weight: 600; margin-bottom: 0.7rem; }
+  .team-bio { font-size: 0.88rem; color: var(--text-mid); line-height: 1.65; }
+  .team-wa {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: #25D366;
+    color: white;
+    border-radius: 99px;
+    padding: 0.4rem 1rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    margin-top: 1rem;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+  .team-wa:hover { opacity: 0.85; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--text-dark);
+    color: rgba(255,255,255,0.75);
+    text-align: center;
+    padding: 2.5rem;
+    font-size: 0.88rem;
+  }
+  footer .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: white;
+    margin-bottom: 0.6rem;
+  }
+
+  /* ===== ADMIN PANEL ===== */
+  .admin-layout { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
+  .admin-sidebar {
+    background: var(--text-dark);
+    padding: 2rem 1rem;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+  }
+  .sidebar-logo {
+    font-family: 'Playfair Display', serif;
+    color: white;
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    padding-left: 0.5rem;
+  }
+  .sidebar-logo span { color: var(--egg-blue); }
+  .sidebar-menu { list-style: none; }
+  .sidebar-menu li { margin-bottom: 0.3rem; }
+  .sidebar-btn {
+    width: 100%;
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.65);
+    padding: 0.7rem 1rem;
+    border-radius: var(--radius-sm);
+    text-align: left;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 500;
+  }
+  .sidebar-btn:hover { background: rgba(168,216,232,0.15); color: var(--egg-blue); }
+  .sidebar-btn.active { background: rgba(168,216,232,0.2); color: var(--egg-blue); font-weight: 600; }
+  .sidebar-user {
+    margin-top: auto;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+  .sidebar-user-name { color: white; font-weight: 600; font-size: 0.9rem; }
+  .sidebar-user-role { color: rgba(255,255,255,0.45); font-size: 0.78rem; margin-bottom: 0.8rem; }
+  .btn-logout {
+    background: rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.75);
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 99px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    cursor: pointer;
+    width: 100%;
+    transition: background 0.2s;
+  }
+  .btn-logout:hover { background: rgba(255,255,255,0.2); }
+
+  .admin-main { background: var(--cream); padding: 2.5rem; overflow-y: auto; }
+  .admin-panel { display: none; }
+  .admin-panel.active { display: block; }
+  .admin-h { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; margin-bottom: 0.3rem; color: var(--text-dark); }
+  .admin-sub { color: var(--text-light); margin-bottom: 2rem; font-size: 0.9rem; }
+
+  .admin-card {
+    background: white;
+    border: 1.5px solid var(--egg-blue-light);
+    border-radius: var(--radius);
+    padding: 1.8rem;
+    margin-bottom: 1.5rem;
+  }
+  .admin-card h3 { font-size: 1rem; font-weight: 700; color: var(--text-dark); margin-bottom: 1.2rem; }
+  .admin-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .admin-input {
+    width: 100%;
+    background: var(--cream);
+    border: 1.5px solid var(--egg-blue-light);
+    border-radius: var(--radius-sm);
+    padding: 0.7rem 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: var(--text-dark);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .admin-input:focus { border-color: var(--egg-blue-dark); }
+  .admin-label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-mid);
+    margin-bottom: 0.4rem;
+  }
+  .admin-fg { margin-bottom: 1rem; }
+  .btn-add {
+    background: linear-gradient(135deg, var(--egg-blue-dark), var(--mint-dark));
+    color: white;
+    border: none;
+    padding: 0.65rem 1.5rem;
+    border-radius: 99px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-add:hover { opacity: 0.9; transform: translateY(-1px); }
+  .btn-del {
+    background: #fee;
+    color: #c0392b;
+    border: 1px solid #fcc;
+    padding: 0.35rem 0.8rem;
+    border-radius: 99px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-del:hover { background: #fcc; }
+  .btn-edit {
+    background: var(--egg-blue-light);
+    color: var(--egg-blue-dark);
+    border: 1px solid var(--egg-blue);
+    padding: 0.35rem 0.8rem;
+    border-radius: 99px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-right: 0.4rem;
+  }
+  .btn-edit:hover { background: var(--egg-blue); }
+
+  .data-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  .data-table th {
+    background: var(--egg-blue-light);
+    color: var(--egg-blue-dark);
+    font-weight: 600;
+    padding: 0.7rem 1rem;
+    text-align: left;
+    font-size: 0.8rem;
+    letter-spacing: 0.3px;
+  }
+  .data-table th:first-child { border-radius: var(--radius-sm) 0 0 var(--radius-sm); }
+  .data-table th:last-child { border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+  .data-table td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--egg-blue-light); vertical-align: middle; }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table tr:hover td { background: var(--cream); }
+
+  .badge { display: inline-block; padding: 0.2rem 0.7rem; border-radius: 99px; font-size: 0.75rem; font-weight: 600; }
+  .badge-blue { background: var(--egg-blue-light); color: var(--egg-blue-dark); }
+  .badge-green { background: var(--mint-light); color: var(--mint-dark); }
+  .badge-peach { background: var(--peach); color: var(--peach-dark); }
+
+  .stars-input { display: flex; gap: 4px; margin-top: 0.3rem; }
+  .star-btn { background: none; border: none; font-size: 1.3rem; cursor: pointer; color: #ccc; transition: color 0.15s; padding: 2px; }
+  .star-btn.active, .star-btn:hover { color: #f5a623; }
+
+  /* ===== LOGIN ===== */
+  .login-bg {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--egg-blue-light) 0%, var(--warm-white) 50%, var(--mint-light) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+  }
+  .login-card {
+    background: white;
+    border: 1.5px solid var(--egg-blue-light);
+    border-radius: 28px;
+    padding: 3rem 2.5rem;
+    max-width: 420px;
+    width: 100%;
+    box-shadow: var(--shadow-card);
+    text-align: center;
+  }
+  .login-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--egg-blue-dark);
+    margin-bottom: 0.3rem;
+  }
+  .login-sub { color: var(--text-light); font-size: 0.88rem; margin-bottom: 2rem; }
+  .login-msg { font-size: 0.85rem; color: #c0392b; background: #fee; border-radius: var(--radius-sm); padding: 0.6rem 1rem; margin-bottom: 1rem; display: none; }
+  .login-msg.show { display: block; }
+
+  .dashboard-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+  .dash-stat {
+    background: white;
+    border: 1.5px solid var(--egg-blue-light);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    text-align: center;
+  }
+  .dash-stat-num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--egg-blue-dark); }
+  .dash-stat-label { font-size: 0.8rem; color: var(--text-light); margin-top: 0.3rem; font-weight: 500; }
+
+  /* ===== MODAL OVERLAY ===== */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(45,58,74,0.45);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-overlay.show { display: flex; }
+  .modal-box {
+    background: white;
+    border-radius: 24px;
+    padding: 2.5rem;
+    max-width: 480px;
+    width: 90%;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    animation: popIn 0.25s ease;
+  }
+  @keyframes popIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .modal-box h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 0.4rem; color: var(--text-dark); }
+  .modal-box p { color: var(--text-mid); margin-bottom: 1.5rem; font-size: 0.9rem; }
+  .modal-actions { display: flex; gap: 0.8rem; justify-content: flex-end; }
+  .btn-cancel {
+    background: var(--cream);
+    color: var(--text-mid);
+    border: 1.5px solid var(--egg-blue-light);
+    padding: 0.6rem 1.4rem;
+    border-radius: 99px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .btn-cancel:hover { background: var(--egg-blue-light); }
+
+  .wa-preview {
+    background: #e8f7e8;
+    border: 1.5px solid #25D366;
+    border-radius: var(--radius-sm);
+    padding: 1rem;
+    margin-bottom: 1.2rem;
+    font-size: 0.88rem;
+    color: #1a5c1a;
+    line-height: 1.6;
+    white-space: pre-line;
+  }
+
+  .profile-img-wrapper {
+    width: 90px; height: 90px;
+    border-radius: 50%;
+    margin: 0 auto 0.6rem;
+    overflow: hidden;
+    border: 4px solid var(--egg-blue-light);
+    cursor: pointer;
+    position: relative;
+  }
+  .profile-img-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+  .profile-img-placeholder {
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, var(--egg-blue), var(--mint));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: white;
+  }
+  .profile-img-change {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 600;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .profile-img-wrapper:hover .profile-img-change { opacity: 1; }
+
+  .empty-state { text-align: center; padding: 3rem 1rem; color: var(--text-light); }
+  .empty-state .empty-icon { font-size: 3rem; margin-bottom: 0.8rem; }
+  .empty-state p { font-size: 0.9rem; }
+
+  @media (max-width: 768px) {
+    .admin-layout { grid-template-columns: 1fr; }
+    .admin-sidebar { height: auto; position: relative; }
+    .admin-form-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .order-section { padding: 2rem 1.2rem; }
+    .stats-strip { gap: 2rem; }
+    .section { padding: 3rem 1.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===================== PUBLIC PAGES ===================== -->
+<div id="publicSite" class="page active">
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo">trnachelo<span>.id</span></div>
+  <div class="nav-links">
+    <button class="nav-btn active" onclick="showSection('home')">Beranda</button>
+    <button class="nav-btn" onclick="showSection('tugas')">Layanan</button>
+    <button class="nav-btn" onclick="showSection('order')">Pesan</button>
+    <button class="nav-btn" onclick="showSection('testimoni')">Testimoni</button>
+    <button class="nav-btn" onclick="showSection('team')">Owner</button>
+    <button class="nav-cta" onclick="showSection('order')">📩 Pesan Sekarang</button>
+  </div>
+</nav>
+
+<!-- HOME SECTION -->
+<div id="sec-home">
+  <section class="hero">
+    <div class="hero-blob blob1"></div>
+    <div class="hero-blob blob2"></div>
+    <div class="hero-blob blob3"></div>
+    <div class="hero-content">
+      <div class="hero-badge">✦ Jasa Pengerjaan Tugas Profesional</div>
+      <h1>Tugas Selesai,<br><em>Kamu Santai</em> 😊</h1>
+      <p>Kami hadir untuk membantu kamu menyelesaikan berbagai jenis tugas akademik dengan cepat, rapi, dan berkualitas tinggi. Jurnal, makalah, laporan, dan masih banyak lagi!</p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="showSection('order')">📩 Pesan Sekarang</button>
+        <button class="btn-outline" onclick="showSection('tugas')">Lihat Layanan</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats-strip">
+    <div class="stat-item"><div class="stat-num" id="stat-done">0</div><div class="stat-label">Tugas Selesai</div></div>
+    <div class="stat-item"><div class="stat-num" id="stat-client">0</div><div class="stat-label">Klien Puas</div></div>
+    <div class="stat-item"><div class="stat-num">100%</div><div class="stat-label">Tepat Waktu</div></div>
+    <div class="stat-item"><div class="stat-num">⭐ 5.0</div><div class="stat-label">Rating Rata-rata</div></div>
+  </div>
+</div>
+
+<!-- LAYANAN SECTION -->
+<div id="sec-tugas" style="display:none">
+  <div class="section">
+    <div class="section-header">
+      <div class="section-tag">Layanan Kami</div>
+      <h2>Semua Jenis Tugas Kami Tangani</h2>
+      <p class="lead">Klik kartu di bawah untuk langsung memesan jenis tugas yang kamu butuhkan.</p>
+    </div>
+    <div class="tugas-grid" id="tugasGrid">
+      <!-- filled by JS -->
+    </div>
+  </div>
+</div>
+
+<!-- ORDER SECTION -->
+<div id="sec-order" style="display:none">
+  <div class="section">
+    <div class="section-header">
+      <div class="section-tag">Formulir Pemesanan</div>
+      <h2>Pesan Tugas Kamu</h2>
+      <p class="lead">Isi formulir di bawah dan kami akan segera menghubungi kamu via WhatsApp!</p>
+    </div>
+    <div class="order-section">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nama Lengkap *</label>
+          <input type="text" id="ord-nama" placeholder="Nama kamu...">
+        </div>
+        <div class="form-group">
+          <label>Nomor WhatsApp *</label>
+          <input type="text" id="ord-wa" placeholder="08xxxxxxxxxx">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Jenis Tugas *</label>
+        <select id="ord-jenis">
+          <option value="">-- Pilih jenis tugas --</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Institusi / Kampus</label>
+          <input type="text" id="ord-kampus" placeholder="Nama kampus / sekolah">
+        </div>
+        <div class="form-group">
+          <label>Deadline</label>
+          <input type="date" id="ord-deadline">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Keterangan / Detail Tugas *</label>
+        <textarea id="ord-detail" placeholder="Ceritakan kebutuhan tugas kamu secara detail: topik, jumlah halaman, format, dll..."></textarea>
+      </div>
+      <button class="form-submit" onclick="submitOrder()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Kirim ke WhatsApp Kami
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- TESTIMONI SECTION -->
+<div id="sec-testimoni" style="display:none">
+  <div class="section">
+    <div class="section-header">
+      <div class="section-tag">Testimoni</div>
+      <h2>Kata Mereka Tentang Kami</h2>
+      <p class="lead">Sudah ratusan klien yang mempercayakan tugas mereka kepada kami.</p>
+    </div>
+    <div class="testi-grid" id="testiGrid">
+      <div class="empty-state"><div class="empty-icon">💬</div><p>Belum ada testimoni.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- TEAM SECTION -->
+<div id="sec-team" style="display:none">
+  <div class="section">
+    <div class="section-header">
+      <div class="section-tag">Owner</div>
+      <h2>Owner trnachelo.id</h2>
+      <p class="lead">Kenali pemilik dan pengelola trnachelo.id.</p>
+    </div>
+    <div class="team-grid" id="teamGrid">
+      <!-- filled by JS -->
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo">trnachelo<span style="color:var(--mint)">.id</span></div>
+  <p>Jasa Pengerjaan Tugas Profesional &bull; Fast, Quality, Trusted</p>
+  <p style="margin-top:0.8rem;font-size:0.78rem;opacity:0.5;">© 2025 trnachelo.id. All rights reserved.</p>
+</footer>
+
+</div><!-- end publicSite -->
+
+<!-- ===================== LOGIN PAGE ===================== -->
+<div id="loginPage" class="page">
+  <div class="login-bg">
+    <div class="login-card">
+      <div class="login-logo">trnachelo<span style="color:var(--mint-dark)">.id</span></div>
+      <div class="login-sub">Admin Panel — Masuk untuk mengelola website</div>
+      <div class="login-msg" id="loginMsg"></div>
+      <div class="form-group" style="text-align:left">
+        <label class="form-group label" style="display:block;font-size:0.88rem;font-weight:600;color:var(--text-mid);margin-bottom:0.5rem">Username</label>
+        <input class="admin-input" id="loginUser" type="text" placeholder="Username kamu" style="background:var(--cream)">
+      </div>
+      <div class="form-group" style="text-align:left">
+        <label style="display:block;font-size:0.88rem;font-weight:600;color:var(--text-mid);margin-bottom:0.5rem">Password</label>
+        <input class="admin-input" id="loginPass" type="password" placeholder="Password kamu" style="background:var(--cream)" onkeydown="if(event.key==='Enter')doLogin()">
+      </div>
+      <button class="btn-primary" style="width:100%;margin-top:0.5rem" onclick="doLogin()">Masuk →</button>
+      <div style="margin-top:1.5rem;padding-top:1.2rem;border-top:1px solid var(--egg-blue-light)">
+        <p style="font-size:0.8rem;color:var(--text-light);margin-bottom:0.7rem">Belum punya akun? Gunakan Master Key</p>
+        <button class="btn-outline" style="width:100%;font-size:0.88rem" onclick="showRegModal()">🔑 Daftarkan Akun Baru</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== ADMIN PANEL ===================== -->
+<div id="adminPage" class="page">
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="sidebar-logo">trnachelo<span>.id</span><br><small style="font-size:0.7rem;opacity:0.5;font-family:'DM Sans',sans-serif">Admin Panel</small></div>
+      <ul class="sidebar-menu">
+        <li><button class="sidebar-btn active" onclick="showAdminPanel('dashboard')">📊 Dashboard</button></li>
+        <li><button class="sidebar-btn" onclick="showAdminPanel('layanan')">📚 Kelola Layanan</button></li>
+        <li><button class="sidebar-btn" onclick="showAdminPanel('whatsapp')">📱 Nomor WhatsApp</button></li>
+        <li><button class="sidebar-btn" onclick="showAdminPanel('testimoni')">💬 Kelola Testimoni</button></li>
+        <li><button class="sidebar-btn" onclick="showAdminPanel('profil')">👤 Profil Owner</button></li>
+        <li><button class="sidebar-btn" onclick="showAdminPanel('pesanan')">📦 Kelola Pesanan</button></li>
+        <li><button class="sidebar-btn" onclick="showAdminPanel('keuangan')">💰 Keuangan</button></li>
+        <li><button class="sidebar-btn" onclick="showAdminPanel('users')">🔐 Kelola User</button></li>
+      </ul>
+      <div class="sidebar-user" style="margin-top:3rem">
+        <div class="sidebar-user-name" id="sidebarName">—</div>
+        <div class="sidebar-user-role">Administrator</div>
+        <button class="btn-logout" onclick="doLogout()">Keluar</button>
+        <button class="btn-logout" style="margin-top:0.4rem;background:rgba(168,216,232,0.2)" onclick="goPublic()">🌐 Lihat Website</button>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+
+      <!-- DASHBOARD -->
+      <div class="admin-panel active" id="panel-dashboard">
+        <div class="admin-h">Dashboard</div>
+        <div class="admin-sub" id="greetingTxt">Selamat datang!</div>
+        <div class="dashboard-stats">
+          <div class="dash-stat"><div class="dash-stat-num" id="d-layanan">0</div><div class="dash-stat-label">Jenis Layanan</div></div>
+          <div class="dash-stat"><div class="dash-stat-num" id="d-testi">0</div><div class="dash-stat-label">Testimoni</div></div>
+          <div class="dash-stat"><div class="dash-stat-num" id="d-user">0</div><div class="dash-stat-label">Admin User</div></div>
+        </div>
+        <div class="dashboard-stats" style="margin-top:0">
+          <div class="dash-stat"><div class="dash-stat-num" id="d-pesanan">0</div><div class="dash-stat-label">Total Pesanan</div></div>
+          <div class="dash-stat"><div class="dash-stat-num" id="d-pending">0</div><div class="dash-stat-label">Menunggu</div></div>
+          <div class="dash-stat"><div class="dash-stat-num" id="d-income">Rp 0</div><div class="dash-stat-label">Total Pemasukan</div></div>
+        </div>
+        <div class="admin-card">
+          <h3>📋 Info Singkat</h3>
+          <p style="font-size:0.9rem;color:var(--text-mid);line-height:1.7">
+            Selamat menggunakan trnachelo.id Admin Panel. Gunakan menu di kiri untuk mengelola website kamu.<br><br>
+            <strong>Tips:</strong> Mulai dengan menambahkan jenis layanan, lalu atur nomor WhatsApp agar pelanggan bisa menghubungi kamu langsung.
+          </p>
+        </div>
+      </div>
+
+      <!-- LAYANAN -->
+      <div class="admin-panel" id="panel-layanan">
+        <div class="admin-h">Kelola Layanan</div>
+        <div class="admin-sub">Tambah, edit, atau hapus jenis tugas yang tersedia di website.</div>
+        <div class="admin-card">
+          <h3>➕ Tambah Layanan Baru</h3>
+          <div class="admin-form-grid">
+            <div class="admin-fg">
+              <label class="admin-label">Nama Layanan *</label>
+              <input class="admin-input" id="ly-nama" placeholder="contoh: Jurnal Ilmiah">
+            </div>
+            <div class="admin-fg">
+              <label class="admin-label">Emoji / Ikon</label>
+              <input class="admin-input" id="ly-icon" placeholder="contoh: 📄">
+            </div>
+            <div class="admin-fg">
+              <label class="admin-label">Deskripsi Singkat</label>
+              <input class="admin-input" id="ly-desc" placeholder="contoh: Artikel ilmiah terindeks">
+            </div>
+            <div class="admin-fg">
+              <label class="admin-label">Mulai Harga (opsional)</label>
+              <input class="admin-input" id="ly-price" placeholder="contoh: Rp 50.000">
+            </div>
+          </div>
+          <button class="btn-add" onclick="addLayanan()">+ Tambah Layanan</button>
+        </div>
+        <div class="admin-card">
+          <h3>📋 Daftar Layanan</h3>
+          <table class="data-table" id="layananTable">
+            <thead><tr><th>Ikon</th><th>Nama</th><th>Deskripsi</th><th>Harga</th><th>Aksi</th></tr></thead>
+            <tbody id="layananBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- WHATSAPP -->
+      <div class="admin-panel" id="panel-whatsapp">
+        <div class="admin-h">Nomor WhatsApp</div>
+        <div class="admin-sub">Atur nomor WhatsApp yang akan menerima pesan dari pelanggan.</div>
+        <div class="admin-card">
+          <h3>📱 Nomor Aktif</h3>
+          <div class="admin-fg">
+            <label class="admin-label">Nomor WhatsApp (format: 628xxxxxxxxxx)</label>
+            <input class="admin-input" id="wa-num" placeholder="628xxxxxxxxxx" style="max-width:320px">
+          </div>
+          <div class="admin-fg">
+            <label class="admin-label">Nama Pemilik Nomor</label>
+            <input class="admin-input" id="wa-owner" placeholder="Nama pemilik" style="max-width:320px">
+          </div>
+          <button class="btn-add" onclick="saveWA()">💾 Simpan Nomor</button>
+          <div id="waSavedMsg" style="display:none;margin-top:0.8rem;color:var(--mint-dark);font-size:0.88rem;font-weight:600">✅ Nomor berhasil disimpan!</div>
+        </div>
+      </div>
+
+      <!-- TESTIMONI -->
+      <div class="admin-panel" id="panel-testimoni">
+        <div class="admin-h">Kelola Testimoni</div>
+        <div class="admin-sub">Tambahkan testimoni dari pelanggan yang sudah menggunakan jasa kamu.</div>
+        <div class="admin-card">
+          <h3>➕ Tambah Testimoni</h3>
+          <div class="admin-form-grid">
+            <div class="admin-fg">
+              <label class="admin-label">Nama Pelanggan *</label>
+              <input class="admin-input" id="t-nama" placeholder="Nama pelanggan">
+            </div>
+            <div class="admin-fg">
+              <label class="admin-label">Jenis Tugas</label>
+              <input class="admin-input" id="t-jenis" placeholder="contoh: Makalah">
+            </div>
+          </div>
+          <div class="admin-fg">
+            <label class="admin-label">Isi Testimoni *</label>
+            <textarea class="admin-input" id="t-isi" rows="3" placeholder="Tulis testimoni pelanggan di sini..."></textarea>
+          </div>
+          <div class="admin-fg">
+            <label class="admin-label">Rating</label>
+            <div class="stars-input" id="starInput">
+              <button class="star-btn" data-v="1" onclick="setRating(1)">★</button>
+              <button class="star-btn" data-v="2" onclick="setRating(2)">★</button>
+              <button class="star-btn" data-v="3" onclick="setRating(3)">★</button>
+              <button class="star-btn" data-v="4" onclick="setRating(4)">★</button>
+              <button class="star-btn active" data-v="5" onclick="setRating(5)">★</button>
+            </div>
+          </div>
+          <button class="btn-add" onclick="addTestimoni()">+ Tambah Testimoni</button>
+        </div>
+        <div class="admin-card">
+          <h3>💬 Daftar Testimoni</h3>
+          <table class="data-table">
+            <thead><tr><th>Nama</th><th>Jenis</th><th>Testimoni</th><th>Rating</th><th>Aksi</th></tr></thead>
+            <tbody id="testiAdminBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- PROFIL -->
+      <div class="admin-panel" id="panel-profil">
+        <div class="admin-h">Profil Owner</div>
+        <div class="admin-sub">Kelola profil owner yang ditampilkan di halaman website.</div>
+        <div id="profilCards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem"></div>
+      </div>
+
+      <!-- USERS -->
+      <div class="admin-panel" id="panel-users">
+        <div class="admin-h">Kelola User Admin</div>
+        <div class="admin-sub">Tambah atau hapus akun administrator.</div>
+        <div class="admin-card">
+          <h3>👥 Daftar Admin</h3>
+          <table class="data-table">
+            <thead><tr><th>Username</th><th>Nama Lengkap</th><th>No. WA</th><th>Aksi</th></tr></thead>
+            <tbody id="userTableBody"></tbody>
+          </table>
+        </div>
+        <div class="admin-card">
+          <h3>➕ Tambah Admin Baru (Master Key diperlukan)</h3>
+          <div class="admin-form-grid">
+            <div class="admin-fg">
+              <label class="admin-label">Master Key *</label>
+              <input class="admin-input" type="password" id="reg-mk" placeholder="Master Key rahasia">
+            </div>
+            <div class="admin-fg">
+              <label class="admin-label">Nama Lengkap *</label>
+              <input class="admin-input" id="reg-name" placeholder="Nama lengkap">
+            </div>
+            <div class="admin-fg">
+              <label class="admin-label">Username *</label>
+              <input class="admin-input" id="reg-user" placeholder="Username unik">
+            </div>
+            <div class="admin-fg">
+              <label class="admin-label">Password *</label>
+              <input class="admin-input" type="password" id="reg-pass" placeholder="Password aman">
+            </div>
+            <div class="admin-fg">
+              <label class="admin-label">Nomor WhatsApp (628xxxxxxxxxx)</label>
+              <input class="admin-input" id="reg-wa" placeholder="628xxxxxxxxxx">
+            </div>
+            <div class="admin-fg">
+              <label class="admin-label">Jabatan / Peran</label>
+              <input class="admin-input" id="reg-role" placeholder="contoh: Co-Founder & Admin">
+            </div>
+            <div class="admin-fg">
+              <label class="admin-label">Bio Singkat</label>
+              <textarea class="admin-input" id="reg-bio" rows="2" placeholder="Deskripsi singkat..."></textarea>
+            </div>
+          </div>
+          <button class="btn-add" onclick="addUser()">+ Tambah Admin</button>
+          <div id="userMsg" style="display:none;margin-top:0.8rem;font-size:0.88rem;font-weight:600"></div>
+        </div>
+      </div>
+
+
+      <!-- PESANAN -->
+      <div class="admin-panel" id="panel-pesanan">
+        <div class="admin-h">Kelola Pesanan</div>
+        <div class="admin-sub">Catat dan kelola semua pesanan masuk dari pelanggan.</div>
+        <div class="admin-card">
+          <h3>➕ Tambah Pesanan Baru</h3>
+          <div class="admin-form-grid">
+            <div class="admin-fg">
+              <label class="admin-label">Nama Pelanggan *</label>
+              <input class="admin-input" id="ps-nama" placeholder="Nama pelanggan">
+            </div>
+            <div class="admin-fg">
+              <label class="admin-label">No. WA Pelanggan</label>
+              <input class="admin-input" id="ps-wa" placeholder="08xxxxxxxxxx">
+            </div>
+            <div class="admin-fg">
+              <label class="admin-label">Jenis Tugas *</label>
+              <select class="admin-input" id="ps-jenis">
+                <option value="">-- Pilih jenis --</option>
+              </select>
+            </div>
+            <div class="admin-fg">
+              <label class="admin-label">Harga (Rp) *</label>
+              <input class="admin-input" type="number" id="ps-harga" placeholder="50000">
+            </div>
+            <div class="admin-fg">
+              <label class="admin-label">Deadline</label>
+              <input class="admin-input" type="date" id="ps-deadline">
+            </div>
+            <div class="admin-fg">
+              <label class="admin-label">Status</label>
+              <select class="admin-input" id="ps-status">
+                <option value="Menunggu">⏳ Menunggu</option>
+                <option value="Dikerjakan">🔧 Dikerjakan</option>
+                <option value="Selesai">✅ Selesai</option>
+                <option value="Dibatalkan">❌ Dibatalkan</option>
+              </select>
+            </div>
+          </div>
+          <div class="admin-fg">
+            <label class="admin-label">Keterangan</label>
+            <textarea class="admin-input" id="ps-ket" rows="2" placeholder="Detail pesanan..."></textarea>
+          </div>
+          <button class="btn-add" onclick="addPesanan()">+ Catat Pesanan</button>
+          <div id="psMsg" style="display:none;margin-top:0.8rem;font-size:0.88rem;font-weight:600"></div>
+        </div>
+        <div class="admin-card">
+          <h3>📋 Daftar Pesanan</h3>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1rem">
+            <button class="btn-cancel" onclick="filterPesanan('semua')" id="fp-semua" style="background:var(--egg-blue-dark);color:white">Semua</button>
+            <button class="btn-cancel" onclick="filterPesanan('Menunggu')" id="fp-Menunggu">⏳ Menunggu</button>
+            <button class="btn-cancel" onclick="filterPesanan('Dikerjakan')" id="fp-Dikerjakan">🔧 Dikerjakan</button>
+            <button class="btn-cancel" onclick="filterPesanan('Selesai')" id="fp-Selesai">✅ Selesai</button>
+            <button class="btn-cancel" onclick="filterPesanan('Dibatalkan')" id="fp-Dibatalkan">❌ Dibatalkan</button>
+          </div>
+          <div style="overflow-x:auto">
+          <table class="data-table" id="pesananTable">
+            <thead><tr><th>Kode</th><th>Nama</th><th>Jenis</th><th>Harga</th><th>Deadline</th><th>Status</th><th>Aksi</th></tr></thead>
+            <tbody id="pesananBody"></tbody>
+          </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- KEUANGAN -->
+      <div class="admin-panel" id="panel-keuangan">
+        <div class="admin-h">Keuangan</div>
+        <div class="admin-sub">Ringkasan pemasukan dari pesanan yang sudah selesai.</div>
+        <div class="dashboard-stats" id="keuanganStats">
+          <div class="dash-stat"><div class="dash-stat-num" id="k-total">Rp 0</div><div class="dash-stat-label">Total Pemasukan</div></div>
+          <div class="dash-stat"><div class="dash-stat-num" id="k-bulan">Rp 0</div><div class="dash-stat-label">Bulan Ini</div></div>
+          <div class="dash-stat"><div class="dash-stat-num" id="k-selesai">0</div><div class="dash-stat-label">Pesanan Selesai</div></div>
+          <div class="dash-stat"><div class="dash-stat-num" id="k-pending">0</div><div class="dash-stat-label">Pesanan Pending</div></div>
+        </div>
+        <div class="admin-card">
+          <h3>📊 Riwayat Pemasukan</h3>
+          <div style="overflow-x:auto">
+          <table class="data-table">
+            <thead><tr><th>Kode</th><th>Pelanggan</th><th>Jenis</th><th>Nominal</th><th>Tanggal Selesai</th></tr></thead>
+            <tbody id="keuanganBody"></tbody>
+          </table>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- ===================== MODALS ===================== -->
+<!-- REGISTER MODAL (from public login) -->
+<div class="modal-overlay" id="regModal">
+  <div class="modal-box">
+    <h3>🔑 Daftarkan Akun Baru</h3>
+    <p>Masukkan Master Key untuk membuat akun administrator baru.</p>
+    <div class="admin-fg">
+      <label class="admin-label">Master Key *</label>
+      <input class="admin-input" type="password" id="rm-mk" placeholder="Master Key rahasia">
+    </div>
+    <div class="admin-fg">
+      <label class="admin-label">Nama Lengkap *</label>
+      <input class="admin-input" id="rm-name" placeholder="Nama kamu">
+    </div>
+    <div class="admin-fg">
+      <label class="admin-label">Username *</label>
+      <input class="admin-input" id="rm-user" placeholder="Username unik">
+    </div>
+    <div class="admin-fg">
+      <label class="admin-label">Password *</label>
+      <input class="admin-input" type="password" id="rm-pass" placeholder="Buat password">
+    </div>
+    <div class="admin-fg">
+      <label class="admin-label">Nomor WhatsApp (628xxxxxxxxxx)</label>
+      <input class="admin-input" id="rm-wa" placeholder="628xxxxxxxxxx">
+    </div>
+    <div class="admin-fg">
+      <label class="admin-label">Jabatan / Peran</label>
+      <input class="admin-input" id="rm-role" placeholder="contoh: Co-Founder & Admin">
+    </div>
+    <div class="admin-fg">
+      <label class="admin-label">Bio Singkat</label>
+      <textarea class="admin-input" id="rm-bio" rows="2" placeholder="Deskripsi singkat tentang kamu..."></textarea>
+    </div>
+    <div id="rmMsg" style="display:none;margin-bottom:0.8rem;font-size:0.85rem;font-weight:600"></div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal('regModal')">Batal</button>
+      <button class="btn-add" onclick="doRegister()">Daftar Akun</button>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT PROFIL MODAL -->
+<div class="modal-overlay" id="editProfilModal">
+  <div class="modal-box" style="max-width:520px">
+    <h3>✏️ Edit Profil</h3>
+    <p>Perbarui informasi profil owner di website.</p>
+    <input type="hidden" id="ep-idx">
+    <div style="text-align:center;margin-bottom:1.2rem">
+      <div class="profile-img-wrapper" onclick="document.getElementById('ep-img-file').click()">
+        <div id="ep-img-preview" class="profile-img-placeholder">?</div>
+        <div class="profile-img-change">Ganti Foto</div>
+      </div>
+      <input type="file" id="ep-img-file" accept="image/*" style="display:none" onchange="handleProfilImg(this)">
+      <small style="color:var(--text-light);font-size:0.78rem">Klik foto untuk mengganti</small>
+    </div>
+    <div class="admin-form-grid">
+      <div class="admin-fg">
+        <label class="admin-label">Nama Lengkap</label>
+        <input class="admin-input" id="ep-nama" placeholder="Nama">
+      </div>
+      <div class="admin-fg">
+        <label class="admin-label">Peran / Jabatan</label>
+        <input class="admin-input" id="ep-role" placeholder="contoh: Co-Founder">
+      </div>
+    </div>
+    <div class="admin-fg">
+      <label class="admin-label">Bio Singkat</label>
+      <textarea class="admin-input" id="ep-bio" rows="3" placeholder="Deskripsi singkat tentang kamu..."></textarea>
+    </div>
+    <div class="admin-fg">
+      <label class="admin-label">Nomor WhatsApp Pribadi</label>
+      <input class="admin-input" id="ep-wa" placeholder="628xxxxxxxxxx">
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal('editProfilModal')">Batal</button>
+      <button class="btn-add" onclick="saveProfil()">💾 Simpan</button>
+    </div>
+  </div>
+</div>
+
+<!-- WA PREVIEW MODAL -->
+<div class="modal-overlay" id="waModal">
+  <div class="modal-box">
+    <h3>📲 Terhubung ke WhatsApp</h3>
+    <p>Berikut pesan yang akan dikirim ke admin kami:</p>
+    <div class="wa-preview" id="waPreviewText"></div>
+    <div style="margin-bottom:1rem;font-size:0.88rem;color:var(--text-mid)">Pilih admin yang ingin dihubungi:</div>
+    <div id="waAdminBtns" class="modal-actions" style="flex-direction:column;gap:0.6rem">
+      <!-- filled dynamically -->
+    </div>
+    <button class="btn-cancel" style="width:100%;margin-top:0.5rem" onclick="closeModal('waModal')">Batal</button>
+  </div>
+</div>
+
+<script>
+// =================== DATA STORE ===================
+const MASTER_KEY = '27 Januari 2025';
+
+function getData(k, def) {
+  try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch { return def; }
+}
+function setData(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
+
+// Sync WA admin dari users
+function syncAdminWA() {
+  const users = getData('tm_users', []);
+  window._adminWAs = users.filter(u => u.wa).map(u => ({ name: u.name, wa: u.wa }));
+}
+
+// Init default data
+function initDefaults() {
+  if (!getData('tm_users', null)) {
+    setData('tm_users', []);
+  }
+  if (!getData('tm_layanan', null)) {
+    setData('tm_layanan', [
+      { nama: 'Jurnal Ilmiah', icon: '📄', desc: 'Artikel ilmiah terindeks', price: 'Hubungi kami' },
+      { nama: 'Makalah', icon: '📋', desc: 'Makalah akademik lengkap', price: 'Hubungi kami' },
+      { nama: 'Laporan Praktikum', icon: '🔬', desc: 'Laporan lab & riset', price: 'Hubungi kami' },
+      { nama: 'Skripsi / Thesis', icon: '🎓', desc: 'Karya tulis akhir', price: 'Hubungi kami' },
+      { nama: 'Proposal', icon: '📝', desc: 'Proposal penelitian & bisnis', price: 'Hubungi kami' },
+      { nama: 'PPT / Presentasi', icon: '📊', desc: 'Slide presentasi menarik', price: 'Hubungi kami' },
+    ]);
+  }
+  if (!getData('tm_wa', null)) {
+    setData('tm_wa', { number: '6208979582300', owner: 'Admin 1' });
+  }
+  if (!getData('tm_testimoni', null)) {
+    setData('tm_testimoni', []);
+  }
+  if (!getData('tm_profil', null)) {
+    setData('tm_profil', [
+      { nama: 'Admin 1', role: 'Admin trnachelo.id', bio: 'Siap membantu kebutuhan tugas akademik kamu dengan cepat dan berkualitas!', wa: '6208979582300', img: null },
+      { nama: 'Admin 2', role: 'Admin trnachelo.id', bio: 'Siap membantu kebutuhan tugas akademik kamu dengan cepat dan berkualitas!', wa: '6285366593811', img: null }
+    ]);
+  }
+}
+initDefaults();
+
+// =================== NAVIGATION ===================
+let currentSection = 'home';
+let currentUser = null;
+let pendingOrderData = null;
+
+function showSection(s) {
+  ['home','tugas','order','testimoni','team'].forEach(id => {
+    const el = document.getElementById('sec-' + id);
+    if (el) el.style.display = id === s ? 'block' : 'none';
+  });
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  currentSection = s;
+  renderPublicData();
+}
+
+function showPage(p) {
+  ['publicSite','loginPage','adminPage'].forEach(id => {
+    document.getElementById(id).classList.remove('active');
+  });
+  document.getElementById(p).classList.add('active');
+  if (p === 'adminPage') renderAdminData();
+}
+
+function goPublic() { showPage('publicSite'); showSection('home'); }
+
+// =================== PUBLIC RENDER ===================
+function renderPublicData() {
+  renderTugasGrid();
+  renderTestiGrid();
+  renderTeamGrid();
+  updateStats();
+}
+
+function renderTugasGrid() {
+  const layanan = getData('tm_layanan', []);
+  const grid = document.getElementById('tugasGrid');
+  if (!grid) return;
+  if (layanan.length === 0) {
+    grid.innerHTML = '<div class="empty-state"><div class="empty-icon">📚</div><p>Belum ada layanan tersedia.</p></div>';
+    return;
+  }
+  grid.innerHTML = layanan.map(l => `
+    <div class="tugas-card" onclick="orderWithType('${l.nama}')">
+      <div class="tugas-icon">${l.icon || '📄'}</div>
+      <div class="tugas-name">${l.nama}</div>
+      <div class="tugas-desc">${l.desc || ''}</div>
+      ${l.price ? `<div class="badge-price">${l.price}</div>` : ''}
+    </div>
+  `).join('');
+}
+
+function orderWithType(nama) {
+  showSection('order');
+  setTimeout(() => {
+    const sel = document.getElementById('ord-jenis');
+    for (let o of sel.options) { if (o.value === nama) { o.selected = true; break; } }
+  }, 100);
+}
+
+function renderTestiGrid() {
+  const testi = getData('tm_testimoni', []);
+  const grid = document.getElementById('testiGrid');
+  if (!grid) return;
+  if (testi.length === 0) {
+    grid.innerHTML = '<div class="empty-state"><div class="empty-icon">💬</div><p>Belum ada testimoni.</p></div>';
+    return;
+  }
+  grid.innerHTML = testi.map(t => {
+    const stars = '★'.repeat(t.rating || 5) + '☆'.repeat(5 - (t.rating || 5));
+    const initials = t.nama.split(' ').map(w => w[0]).join('').substring(0,2).toUpperCase();
+    return `
+      <div class="testi-card">
+        <div class="testi-stars">${stars}</div>
+        <div class="testi-text">"${t.isi}"</div>
+        <div class="testi-author">
+          <div class="testi-avatar">${initials}</div>
+          <div>
+            <div class="testi-name">${t.nama}</div>
+            <div class="testi-type">${t.jenis || 'Pelanggan'}</div>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function renderTeamGrid() {
+  const users = getData('tm_users', []);
+  const grid = document.getElementById('teamGrid');
+  if (!grid) return;
+  if (users.length === 0) {
+    grid.innerHTML = '<div class="empty-state"><div class="empty-icon">👤</div><p>Belum ada owner.</p></div>';
+    return;
+  }
+  grid.innerHTML = users.map(u => {
+    const initials = u.name.split(' ').map(w => w[0]).join('').substring(0,2).toUpperCase();
+    const waLink = u.wa ? `https://wa.me/${u.wa}` : '#';
+    return `
+      <div class="team-card">
+        <div class="team-avatar">${u.img ? `<img src="${u.img}" alt="${u.name}">` : initials}</div>
+        <div class="team-name">${u.name}</div>
+        <div class="team-role">${u.role || 'Admin trnachelo.id'}</div>
+        <div class="team-bio">${u.bio || 'Siap membantu kebutuhan tugas akademik kamu!'}</div>
+        ${waLink !== '#' ? `<a class="team-wa" href="${waLink}" target="_blank">💬 Chat WhatsApp</a>` : ''}
+      </div>`;
+  }).join('');
+}
+
+function updateStats() {
+  const testi = getData('tm_testimoni', []);
+  const clients = testi.length;
+  animCount('stat-done', clients * 3 + 47);
+  animCount('stat-client', clients + 12);
+}
+function animCount(id, target) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  let n = 0; const step = Math.max(1, Math.floor(target / 60));
+  const iv = setInterval(() => { n = Math.min(n + step, target); el.textContent = n + '+'; if (n >= target) clearInterval(iv); }, 25);
+}
+
+// =================== ORDER FORM ===================
+function populateOrderSelect() {
+  const layanan = getData('tm_layanan', []);
+  const sel = document.getElementById('ord-jenis');
+  if (!sel) return;
+  sel.innerHTML = '<option value="">-- Pilih jenis tugas --</option>' +
+    layanan.map(l => `<option value="${l.nama}">${l.icon || ''} ${l.nama}</option>`).join('');
+}
+
+function generateInvoiceNo() {
+  const now = new Date();
+  const pad = n => String(n).padStart(2,'0');
+  return `TRN-${now.getFullYear()}${pad(now.getMonth()+1)}${pad(now.getDate())}-${Math.floor(1000+Math.random()*9000)}`;
+}
+
+function submitOrder() {
+  const nama = document.getElementById('ord-nama').value.trim();
+  const wa = document.getElementById('ord-wa').value.trim();
+  const jenis = document.getElementById('ord-jenis').value;
+  const kampus = document.getElementById('ord-kampus').value.trim();
+  const deadline = document.getElementById('ord-deadline').value;
+  const detail = document.getElementById('ord-detail').value.trim();
+
+  if (!nama || !wa || !jenis || !detail) {
+    alert('Mohon lengkapi nama, nomor WA, jenis tugas, dan detail tugas!');
+    return;
+  }
+
+  const invoiceNo = generateInvoiceNo();
+  const now = new Date();
+  const tglOrder = now.toLocaleDateString('id-ID', { day:'2-digit', month:'long', year:'numeric' });
+  const jamOrder = now.toLocaleTimeString('id-ID', { hour:'2-digit', minute:'2-digit' });
+
+  // Cari harga layanan
+  const layanan = getData('tm_layanan', []);
+  const layananInfo = layanan.find(l => l.nama === jenis);
+  const harga = layananInfo?.price || 'Hubungi kami';
+
+  const separator = '═══════════════════════════';
+  const msg =
+`╔${separator}╗
+║       NOTA PESANAN RESMI        ║
+║         trnachelo.id            ║
+║   Jasa Pengerjaan Tugas Pro     ║
+╚${separator}╝
+
+📄 No. Invoice : ${invoiceNo}
+📅 Tanggal     : ${tglOrder}
+🕐 Jam         : ${jamOrder} WIB
+${separator}
+
+📋 DETAIL PESANAN
+${separator}
+👤 Nama Pemesan : ${nama}
+📱 No. WA       : ${wa}
+📚 Jenis Tugas  : ${jenis}
+${kampus ? `🏫 Kampus       : ${kampus}` : ''}
+${deadline ? `⏰ Deadline     : ${deadline}` : ''}
+💰 Estimasi     : ${harga}
+${separator}
+
+📝 KETERANGAN:
+${detail}
+${separator}
+
+STATUS: ⏳ MENUNGGU KONFIRMASI
+
+✅ Pesanan ini akan segera kami
+   proses setelah konfirmasi.
+
+Terima kasih telah mempercayakan
+tugas Anda kepada trnachelo.id 🎓`;
+
+  pendingOrderData = { msg, nama, wa, jenis, kampus, deadline, detail, invoiceNo };
+  document.getElementById('waPreviewText').innerHTML = msg.replace(/\n/g,'<br>').replace(/ /g,'&nbsp;');
+  document.getElementById('waPreviewText').style.fontFamily = 'monospace';
+  document.getElementById('waPreviewText').style.fontSize = '0.82rem';
+  // Render tombol WA admin dinamis
+  const users = getData('tm_users', []);
+  const waUsers = users.filter(u => u.wa);
+  const colors = ['linear-gradient(135deg,#25D366,#128C7E)','linear-gradient(135deg,#128C7E,#075E54)','linear-gradient(135deg,#075E54,#054d3a)'];
+  const btnContainer = document.getElementById('waAdminBtns');
+  if (waUsers.length > 0) {
+    btnContainer.innerHTML = waUsers.map((u,i) => `<button class="btn-add" style="background:${colors[i%colors.length]};width:100%" onclick="goToWANum('${u.wa}')">📲 Kirim ke ${u.name}</button>`).join('');
+  } else {
+    btnContainer.innerHTML = `<button class="btn-add" style="background:linear-gradient(135deg,#25D366,#128C7E);width:100%" onclick="goToWANum('6208979582300')">📲 Kirim ke Admin 1</button><button class="btn-add" style="background:linear-gradient(135deg,#128C7E,#075E54);width:100%;margin-top:0.4rem" onclick="goToWANum('6285366593811')">📲 Kirim ke Admin 2</button>`;
+  }
+  showModal('waModal');
+}
+
+// Nomor WA hardcoded
+const WA_ADMIN1 = '6208979582300';
+const WA_ADMIN2 = '62085366593811';
+
+function goToWA() {
+  const waNum = getData('tm_wa', {}).number || WA_ADMIN1;
+  const url = `https://wa.me/${waNum}?text=${encodeURIComponent(pendingOrderData.msg)}`;
+  window.open(url, '_blank');
+  closeModal('waModal');
+  document.getElementById('ord-nama').value = '';
+  document.getElementById('ord-wa').value = '';
+  document.getElementById('ord-jenis').value = '';
+  document.getElementById('ord-kampus').value = '';
+  document.getElementById('ord-deadline').value = '';
+  document.getElementById('ord-detail').value = '';
+}
+
+function goToWANum(num) {
+  const url = `https://wa.me/${num}?text=${encodeURIComponent(pendingOrderData.msg)}`;
+  window.open(url, '_blank');
+  closeModal('waModal');
+  document.getElementById('ord-nama').value = '';
+  document.getElementById('ord-wa').value = '';
+  document.getElementById('ord-jenis').value = '';
+  document.getElementById('ord-kampus').value = '';
+  document.getElementById('ord-deadline').value = '';
+  document.getElementById('ord-detail').value = '';
+}
+
+// =================== LOGIN ===================
+function showAdminLogin() { showPage('loginPage'); }
+
+function doLogin() {
+  const u = document.getElementById('loginUser').value.trim();
+  const p = document.getElementById('loginPass').value;
+  const users = getData('tm_users', []);
+  const found = users.find(x => x.username === u && x.password === p);
+  if (found) {
+    currentUser = found;
+    document.getElementById('sidebarName').textContent = found.name;
+    const h = new Date().getHours();
+    const g = h < 12 ? 'Selamat pagi' : h < 17 ? 'Selamat siang' : 'Selamat malam';
+    document.getElementById('greetingTxt').textContent = `${g}, ${found.name}! 👋`;
+    showPage('adminPage');
+    showAdminPanel('dashboard');
+    document.getElementById('loginUser').value = '';
+    document.getElementById('loginPass').value = '';
+    document.getElementById('loginMsg').classList.remove('show');
+  } else {
+    const msg = document.getElementById('loginMsg');
+    msg.textContent = 'Username atau password salah. Coba lagi!';
+    msg.classList.add('show');
+  }
+}
+
+function doLogout() { currentUser = null; showPage('loginPage'); }
+
+// =================== REGISTER ===================
+function showRegModal() { showModal('regModal'); }
+
+function doRegister() {
+  const mk = document.getElementById('rm-mk').value;
+  const name = document.getElementById('rm-name').value.trim();
+  const user = document.getElementById('rm-user').value.trim();
+  const pass = document.getElementById('rm-pass').value;
+  const msg = document.getElementById('rmMsg');
+
+  if (mk !== MASTER_KEY) { showRegMsg('❌ Master Key salah!', '#c0392b'); return; }
+  if (!name || !user || !pass) { showRegMsg('❌ Semua field wajib diisi!', '#c0392b'); return; }
+
+  const users = getData('tm_users', []);
+  if (users.find(u => u.username === user)) { showRegMsg('❌ Username sudah digunakan!', '#c0392b'); return; }
+
+  const regWa = document.getElementById('rm-wa') ? document.getElementById('rm-wa').value.trim() : '';
+  const regRole = document.getElementById('rm-role') ? document.getElementById('rm-role').value.trim() : '';
+  const regBio = document.getElementById('rm-bio') ? document.getElementById('rm-bio').value.trim() : '';
+  users.push({ username: user, password: pass, name, wa: regWa, role: regRole, bio: regBio });
+  setData('tm_users', users);
+  syncAdminWA();
+  showRegMsg('✅ Akun berhasil dibuat! Silakan login.', 'var(--mint-dark)');
+  setTimeout(() => { closeModal('regModal'); clearRegForm(); }, 2000);
+}
+
+function showRegMsg(txt, color) {
+  const el = document.getElementById('rmMsg');
+  el.textContent = txt; el.style.color = color; el.style.display = 'block';
+}
+function clearRegForm() {
+  ['rm-mk','rm-name','rm-user','rm-pass','rm-wa','rm-role','rm-bio'].forEach(id => { const el=document.getElementById(id); if(el) el.value=''; });
+  document.getElementById('rmMsg').style.display = 'none';
+}
+
+// =================== ADMIN PANELS ===================
+function showAdminPanel(p) {
+  document.querySelectorAll('.admin-panel').forEach(el => el.classList.remove('active'));
+  document.getElementById('panel-' + p).classList.add('active');
+  document.querySelectorAll('.sidebar-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  renderAdminData();
+}
+
+function renderAdminData() {
+  renderLayananAdmin();
+  renderTestiAdmin();
+  renderUsersAdmin();
+  renderProfilAdmin();
+  renderPesananAdmin();
+  renderKeuangan();
+  updateDashStats();
+  populateOrderSelect();
+  populatePesananSelect();
+  syncAdminWA();
+}
+
+function updateDashStats() {
+  document.getElementById('d-layanan').textContent = getData('tm_layanan', []).length;
+  document.getElementById('d-testi').textContent = getData('tm_testimoni', []).length;
+  document.getElementById('d-user').textContent = getData('tm_users', []).length;
+  const pesanan = getData('tm_pesanan', []);
+  if (document.getElementById('d-pesanan')) document.getElementById('d-pesanan').textContent = pesanan.length;
+  if (document.getElementById('d-pending')) document.getElementById('d-pending').textContent = pesanan.filter(p=>p.status==='Menunggu'||p.status==='Dikerjakan').length;
+  const totalIncome = pesanan.filter(p=>p.status==='Selesai').reduce((s,p)=>s+parseInt(p.harga||0),0);
+  if (document.getElementById('d-income')) document.getElementById('d-income').textContent = 'Rp '+totalIncome.toLocaleString('id-ID');
+}
+
+// --- LAYANAN ---
+function addLayanan() {
+  const nama = document.getElementById('ly-nama').value.trim();
+  const icon = document.getElementById('ly-icon').value.trim();
+  const desc = document.getElementById('ly-desc').value.trim();
+  const price = document.getElementById('ly-price').value.trim();
+  if (!nama) { alert('Nama layanan wajib diisi!'); return; }
+  const arr = getData('tm_layanan', []);
+  arr.push({ nama, icon: icon || '📄', desc, price: price || 'Hubungi kami' });
+  setData('tm_layanan', arr);
+  ['ly-nama','ly-icon','ly-desc','ly-price'].forEach(id => document.getElementById(id).value = '');
+  renderLayananAdmin();
+  populateOrderSelect();
+}
+
+function deleteLayanan(i) {
+  const arr = getData('tm_layanan', []);
+  arr.splice(i, 1);
+  setData('tm_layanan', arr);
+  renderLayananAdmin();
+  populateOrderSelect();
+}
+
+function renderLayananAdmin() {
+  const arr = getData('tm_layanan', []);
+  const tbody = document.getElementById('layananBody');
+  if (!tbody) return;
+  if (arr.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--text-light);padding:2rem">Belum ada layanan</td></tr>';
+    return;
+  }
+  tbody.innerHTML = arr.map((l, i) => `
+    <tr>
+      <td style="font-size:1.5rem">${l.icon || '📄'}</td>
+      <td><strong>${l.nama}</strong></td>
+      <td style="color:var(--text-mid)">${l.desc || '—'}</td>
+      <td><span class="badge badge-blue">${l.price || '—'}</span></td>
+      <td><button class="btn-del" onclick="deleteLayanan(${i})">Hapus</button></td>
+    </tr>`).join('');
+}
+
+// --- WA ---
+function saveWA() {
+  const num = document.getElementById('wa-num').value.trim();
+  const owner = document.getElementById('wa-owner').value.trim();
+  setData('tm_wa', { number: num, owner });
+  document.getElementById('waSavedMsg').style.display = 'block';
+  setTimeout(() => document.getElementById('waSavedMsg').style.display = 'none', 2500);
+}
+
+// --- TESTIMONI ---
+let currentRating = 5;
+function setRating(v) {
+  currentRating = v;
+  document.querySelectorAll('.star-btn').forEach(b => {
+    b.classList.toggle('active', parseInt(b.dataset.v) <= v);
+  });
+}
+
+function addTestimoni() {
+  const nama = document.getElementById('t-nama').value.trim();
+  const jenis = document.getElementById('t-jenis').value.trim();
+  const isi = document.getElementById('t-isi').value.trim();
+  if (!nama || !isi) { alert('Nama dan isi testimoni wajib diisi!'); return; }
+  const arr = getData('tm_testimoni', []);
+  arr.unshift({ nama, jenis, isi, rating: currentRating, date: new Date().toLocaleDateString('id') });
+  setData('tm_testimoni', arr);
+  document.getElementById('t-nama').value = '';
+  document.getElementById('t-jenis').value = '';
+  document.getElementById('t-isi').value = '';
+  setRating(5);
+  renderTestiAdmin();
+  renderTestiGrid();
+}
+
+function deleteTestimoni(i) {
+  const arr = getData('tm_testimoni', []);
+  arr.splice(i, 1);
+  setData('tm_testimoni', arr);
+  renderTestiAdmin();
+  renderTestiGrid();
+}
+
+function renderTestiAdmin() {
+  const arr = getData('tm_testimoni', []);
+  const tbody = document.getElementById('testiAdminBody');
+  if (!tbody) return;
+  if (arr.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--text-light);padding:2rem">Belum ada testimoni</td></tr>';
+    return;
+  }
+  tbody.innerHTML = arr.map((t, i) => `
+    <tr>
+      <td><strong>${t.nama}</strong></td>
+      <td><span class="badge badge-green">${t.jenis || '—'}</span></td>
+      <td style="color:var(--text-mid);max-width:220px;word-break:break-word">"${t.isi.substring(0,80)}${t.isi.length > 80 ? '...' : ''}"</td>
+      <td style="color:#f5a623">★ ${t.rating || 5}</td>
+      <td><button class="btn-del" onclick="deleteTestimoni(${i})">Hapus</button></td>
+    </tr>`).join('');
+}
+
+// --- PROFIL ---
+let editingProfilIdx = null;
+let editingProfilImg = null;
+
+function renderProfilAdmin() {
+  const profil = getData('tm_profil', []);
+  const el = document.getElementById('profilCards');
+  if (!el) return;
+  el.innerHTML = profil.map((p, i) => {
+    const initials = p.nama.split(' ').map(w => w[0]).join('').substring(0,2).toUpperCase();
+    return `
+      <div class="admin-card" style="text-align:center">
+        <div class="profile-img-wrapper" style="margin:0 auto 0.8rem;cursor:default">
+          <div class="profile-img-placeholder">${p.img ? `<img src="${p.img}" style="width:100%;height:100%;object-fit:cover">` : initials}</div>
+        </div>
+        <div style="font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;margin-bottom:0.2rem">${p.nama}</div>
+        <div style="color:var(--egg-blue-dark);font-size:0.85rem;font-weight:600;margin-bottom:0.6rem">${p.role || ''}</div>
+        <div style="color:var(--text-mid);font-size:0.85rem;line-height:1.6;margin-bottom:1rem">${p.bio || ''}</div>
+        ${p.wa ? `<div style="font-size:0.8rem;color:var(--mint-dark)">WA: ${p.wa}</div>` : ''}
+        <button class="btn-edit" style="margin-top:0.8rem" onclick="openEditProfil(${i})">✏️ Edit Profil</button>
+      </div>`;
+  }).join('');
+}
+
+function openEditProfil(i) {
+  const profil = getData('tm_profil', []);
+  const p = profil[i];
+  editingProfilIdx = i;
+  editingProfilImg = p.img || null;
+  document.getElementById('ep-idx').value = i;
+  document.getElementById('ep-nama').value = p.nama;
+  document.getElementById('ep-role').value = p.role || '';
+  document.getElementById('ep-bio').value = p.bio || '';
+  document.getElementById('ep-wa').value = p.wa || '';
+  const preview = document.getElementById('ep-img-preview');
+  const initials = p.nama.split(' ').map(w => w[0]).join('').substring(0,2).toUpperCase();
+  if (p.img) { preview.innerHTML = `<img src="${p.img}" style="width:100%;height:100%;object-fit:cover">`; }
+  else { preview.className = 'profile-img-placeholder'; preview.textContent = initials; }
+  showModal('editProfilModal');
+}
+
+function handleProfilImg(input) {
+  if (!input.files[0]) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    editingProfilImg = e.target.result;
+    document.getElementById('ep-img-preview').innerHTML = `<img src="${e.target.result}" style="width:100%;height:100%;object-fit:cover">`;
+  };
+  reader.readAsDataURL(input.files[0]);
+}
+
+function saveProfil() {
+  const idx = parseInt(document.getElementById('ep-idx').value);
+  const profil = getData('tm_profil', []);
+  profil[idx] = {
+    nama: document.getElementById('ep-nama').value.trim(),
+    role: document.getElementById('ep-role').value.trim(),
+    bio: document.getElementById('ep-bio').value.trim(),
+    wa: document.getElementById('ep-wa').value.trim(),
+    img: editingProfilImg
+  };
+  setData('tm_profil', profil);
+  closeModal('editProfilModal');
+  renderProfilAdmin();
+  renderTeamGrid();
+}
+
+// --- USERS ---
+function addUser() {
+  const mk = document.getElementById('reg-mk').value;
+  const name = document.getElementById('reg-name').value.trim();
+  const user = document.getElementById('reg-user').value.trim();
+  const pass = document.getElementById('reg-pass').value;
+  const wa = document.getElementById('reg-wa') ? document.getElementById('reg-wa').value.trim() : '';
+  const role = document.getElementById('reg-role') ? document.getElementById('reg-role').value.trim() : '';
+  const bio = document.getElementById('reg-bio') ? document.getElementById('reg-bio').value.trim() : '';
+
+  if (mk !== MASTER_KEY) { showUserMsg('❌ Master Key salah!', '#c0392b'); return; }
+  if (!name || !user || !pass) { showUserMsg('❌ Semua field wajib diisi!', '#c0392b'); return; }
+
+  const users = getData('tm_users', []);
+  if (users.find(u => u.username === user)) { showUserMsg('❌ Username sudah ada!', '#c0392b'); return; }
+
+  users.push({ username: user, password: pass, name, wa, role, bio });
+  setData('tm_users', users);
+  syncAdminWA();
+  showUserMsg('✅ Admin berhasil ditambahkan! Profil Owner otomatis diperbarui.', 'var(--mint-dark)');
+  ['reg-mk','reg-name','reg-user','reg-pass','reg-wa','reg-role','reg-bio'].forEach(id => { const el = document.getElementById(id); if(el) el.value = ''; });
+  renderUsersAdmin();
+  renderTeamGrid();
+}
+
+function syncAdminWA() {
+  const users = getData('tm_users', []);
+  // Admin ke-1 dan ke-2 jadi WA penerima pesanan
+  window._adminWAs = users.filter(u => u.wa).map(u => ({ name: u.name, wa: u.wa }));
+}
+
+function showUserMsg(txt, color) {
+  const el = document.getElementById('userMsg');
+  el.textContent = txt; el.style.color = color; el.style.display = 'block';
+  setTimeout(() => el.style.display = 'none', 3000);
+}
+
+function deleteUser(i) {
+  const users = getData('tm_users', []);
+  if (users[i].username === currentUser?.username) { alert('Tidak bisa menghapus akun yang sedang login!'); return; }
+  // allow deletion even if only 1 user
+  users.splice(i, 1);
+  setData('tm_users', users);
+  renderUsersAdmin();
+}
+
+function renderUsersAdmin() {
+  const users = getData('tm_users', []);
+  const tbody = document.getElementById('userTableBody');
+  if (!tbody) return;
+  tbody.innerHTML = users.map((u, i) => `
+    <tr>
+      <td><span class="badge badge-blue">${u.username}</span></td>
+      <td><strong>${u.name}</strong></td>
+      <td style="font-size:0.82rem;color:var(--mint-dark)">${u.wa ? '📱 '+u.wa : '—'}</td>
+      <td>
+        ${u.username !== currentUser?.username
+          ? `<button class="btn-del" onclick="deleteUser(${i})">Hapus</button>`
+          : '<span style="color:var(--text-light);font-size:0.82rem">Akun aktif</span>'}
+      </td>
+    </tr>`).join('');
+}
+
+// =================== PESANAN ===================
+let filterStatus = 'semua';
+
+function generateKodePesanan() {
+  const pesanan = getData('tm_pesanan', []);
+  const num = String(pesanan.length + 1).padStart(3, '0');
+  return `TC-${num}`;
+}
+
+function addPesanan() {
+  const nama = document.getElementById('ps-nama').value.trim();
+  const wa = document.getElementById('ps-wa').value.trim();
+  const jenis = document.getElementById('ps-jenis').value;
+  const harga = parseInt(document.getElementById('ps-harga').value) || 0;
+  const deadline = document.getElementById('ps-deadline').value;
+  const status = document.getElementById('ps-status').value;
+  const ket = document.getElementById('ps-ket').value.trim();
+
+  if (!nama || !jenis || !harga) { showPsMsg('❌ Nama, jenis, dan harga wajib diisi!', '#c0392b'); return; }
+
+  const pesanan = getData('tm_pesanan', []);
+  const kode = generateKodePesanan();
+  const tgl = new Date().toLocaleDateString('id-ID');
+  pesanan.push({ kode, nama, wa, jenis, harga, deadline, status, ket, tgl, tglSelesai: status==='Selesai' ? tgl : '' });
+  setData('tm_pesanan', pesanan);
+  showPsMsg('✅ Pesanan ' + kode + ' berhasil dicatat!', 'var(--mint-dark)');
+  ['ps-nama','ps-wa','ps-jenis','ps-harga','ps-deadline','ps-ket'].forEach(id => { const el=document.getElementById(id); if(el) el.value=''; });
+  document.getElementById('ps-status').value = 'Menunggu';
+  renderPesananAdmin();
+  renderKeuangan();
+  updateDashStats();
+}
+
+function showPsMsg(txt, color) {
+  const el = document.getElementById('psMsg');
+  el.textContent = txt; el.style.color = color; el.style.display = 'block';
+  setTimeout(() => el.style.display = 'none', 3000);
+}
+
+function updateStatusPesanan(i, newStatus) {
+  const pesanan = getData('tm_pesanan', []);
+  pesanan[i].status = newStatus;
+  if (newStatus === 'Selesai' && !pesanan[i].tglSelesai) {
+    pesanan[i].tglSelesai = new Date().toLocaleDateString('id-ID');
+  }
+  setData('tm_pesanan', pesanan);
+  renderPesananAdmin();
+  renderKeuangan();
+  updateDashStats();
+}
+
+function deletePesanan(i) {
+  if (!confirm('Hapus pesanan ini?')) return;
+  const pesanan = getData('tm_pesanan', []);
+  pesanan.splice(i, 1);
+  setData('tm_pesanan', pesanan);
+  renderPesananAdmin();
+  renderKeuangan();
+  updateDashStats();
+}
+
+function filterPesanan(status) {
+  filterStatus = status;
+  document.querySelectorAll('[id^="fp-"]').forEach(b => { b.style.background=''; b.style.color=''; });
+  const active = document.getElementById('fp-' + status);
+  if (active) { active.style.background='var(--egg-blue-dark)'; active.style.color='white'; }
+  renderPesananAdmin();
+}
+
+function populatePesananSelect() {
+  const layanan = getData('tm_layanan', []);
+  const sel = document.getElementById('ps-jenis');
+  if (!sel) return;
+  sel.innerHTML = '<option value="">-- Pilih jenis --</option>' +
+    layanan.map(l => `<option value="${l.nama}">${l.icon||''} ${l.nama}</option>`).join('');
+}
+
+function renderPesananAdmin() {
+  const all = getData('tm_pesanan', []);
+  const list = filterStatus === 'semua' ? all : all.filter(p => p.status === filterStatus);
+  const tbody = document.getElementById('pesananBody');
+  if (!tbody) return;
+  if (list.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--text-light);padding:2rem">Belum ada pesanan</td></tr>';
+    return;
+  }
+  const statusColor = { 'Menunggu':'badge-peach','Dikerjakan':'badge-blue','Selesai':'badge-green','Dibatalkan':'badge-red' };
+  tbody.innerHTML = all.map((p, i) => {
+    if (filterStatus !== 'semua' && p.status !== filterStatus) return '';
+    return `<tr>
+      <td><strong style="color:var(--egg-blue-dark)">${p.kode}</strong></td>
+      <td><strong>${p.nama}</strong>${p.wa ? `<br><small style="color:var(--text-light)">${p.wa}</small>` : ''}</td>
+      <td>${p.jenis}</td>
+      <td style="color:var(--mint-dark);font-weight:600">Rp ${parseInt(p.harga).toLocaleString('id-ID')}</td>
+      <td style="font-size:0.82rem">${p.deadline || '—'}</td>
+      <td>
+        <select class="admin-input" style="padding:0.3rem 0.5rem;font-size:0.8rem;width:auto" onchange="updateStatusPesanan(${i}, this.value)">
+          ${['Menunggu','Dikerjakan','Selesai','Dibatalkan'].map(s => `<option value="${s}" ${p.status===s?'selected':''}>${s}</option>`).join('')}
+        </select>
+      </td>
+      <td><button class="btn-del" onclick="deletePesanan(${i})">Hapus</button></td>
+    </tr>`;
+  }).join('');
+}
+
+// =================== KEUANGAN ===================
+function renderKeuangan() {
+  const pesanan = getData('tm_pesanan', []);
+  const selesai = pesanan.filter(p => p.status === 'Selesai');
+  const total = selesai.reduce((s, p) => s + parseInt(p.harga||0), 0);
+  const now = new Date();
+  const bulanIni = selesai.filter(p => {
+    if (!p.tglSelesai) return false;
+    const parts = p.tglSelesai.split('/');
+    if (parts.length < 3) return false;
+    return parseInt(parts[1]) === now.getMonth()+1 && parseInt(parts[2]) === now.getFullYear();
+  }).reduce((s,p) => s + parseInt(p.harga||0), 0);
+  const pending = pesanan.filter(p => p.status === 'Menunggu' || p.status === 'Dikerjakan').length;
+
+  const fmt = n => 'Rp ' + n.toLocaleString('id-ID');
+  if (document.getElementById('k-total')) document.getElementById('k-total').textContent = fmt(total);
+  if (document.getElementById('k-bulan')) document.getElementById('k-bulan').textContent = fmt(bulanIni);
+  if (document.getElementById('k-selesai')) document.getElementById('k-selesai').textContent = selesai.length;
+  if (document.getElementById('k-pending')) document.getElementById('k-pending').textContent = pending;
+
+  const tbody = document.getElementById('keuanganBody');
+  if (!tbody) return;
+  if (selesai.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--text-light);padding:2rem">Belum ada pemasukan</td></tr>';
+    return;
+  }
+  tbody.innerHTML = selesai.map(p => `
+    <tr>
+      <td><strong style="color:var(--egg-blue-dark)">${p.kode}</strong></td>
+      <td>${p.nama}</td>
+      <td>${p.jenis}</td>
+      <td style="color:var(--mint-dark);font-weight:700">Rp ${parseInt(p.harga).toLocaleString('id-ID')}</td>
+      <td>${p.tglSelesai || '—'}</td>
+    </tr>`).join('');
+}
+
+// =================== MODAL HELPERS ===================
+function showModal(id) { document.getElementById(id).classList.add('show'); }
+function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+
+// Close modal on backdrop click
+document.querySelectorAll('.modal-overlay').forEach(m => {
+  m.addEventListener('click', e => { if (e.target === m) m.classList.remove('show'); });
+});
+
+// =================== INIT ===================
+// Load WA settings into form if admin
+function loadWAForm() {
+  const wa = getData('tm_wa', {});
+  const n = document.getElementById('wa-num');
+  const o = document.getElementById('wa-owner');
+  if (n) n.value = wa.number || '';
+  if (o) o.value = wa.owner || '';
+}
+
+// Add admin link to nav
+const navLinks = document.querySelector('.nav-links');
+const adminLink = document.createElement('button');
+adminLink.className = 'nav-btn';
+adminLink.textContent = '🔒';
+adminLink.title = 'Admin Login';
+adminLink.onclick = showAdminLogin;
+navLinks.appendChild(adminLink);
+
+// Initial render
+showSection('home');
+populateOrderSelect();
+
+// Patch showAdminPanel to also load WA
+const origShowAdminPanel = showAdminPanel;
+window.showAdminPanel = function(p) {
+  document.querySelectorAll('.admin-panel').forEach(el => el.classList.remove('active'));
+  document.getElementById('panel-' + p).classList.add('active');
+  document.querySelectorAll('.sidebar-btn').forEach(b => b.classList.remove('active'));
+  if (event && event.target) event.target.classList.add('active');
+  renderAdminData();
+  if (p === 'whatsapp') loadWAForm();
+};
+</script>
+</body>
+</html>
